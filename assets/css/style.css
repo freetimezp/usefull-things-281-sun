@@ -36,7 +36,7 @@ body {
     position: absolute;
     top: -50px;
     left: 45px;
-    background: lch(100% 0.01 296.81);
+    background: #fff;
     width: 100px;
     height: 100px;
     border-radius: 50%;
@@ -61,12 +61,11 @@ body {
     height: 120px;
     background: radial-gradient(circle at 30% 30%, #fff7b0, #ffcf00, #ff9f00);
     border-radius: 50%;
-    animation: sun-orbit 20s linear infinite, sun-pulse 4s ease-in-out infinite;
+    animation: sun-pulse 4s ease-in-out infinite, sun-orbit 20s linear infinite;
     filter: blur(0.2px);
     z-index: -1;
 }
 
-/* CORE GLOW */
 .sun::before {
     content: "";
     position: absolute;
@@ -76,7 +75,6 @@ body {
     animation: glow-pulse 3s ease-in-out infinite;
 }
 
-/* OUTER BLOOM */
 .sun::after {
     content: "";
     position: absolute;
@@ -86,7 +84,6 @@ body {
     filter: blur(10px);
 }
 
-/* RAYS */
 .sun li {
     position: absolute;
     top: 50%;
@@ -96,7 +93,6 @@ body {
     transform-origin: center;
 }
 
-/* actual ray */
 .sun li::before {
     content: "";
     position: absolute;
@@ -106,7 +102,6 @@ body {
     opacity: 0.7;
 }
 
-/* stagger */
 .sun li:nth-child(odd)::before {
     animation-delay: -1.5s;
 }
@@ -149,14 +144,17 @@ body {
 }
 
 @keyframes sun-pulse {
-    0%,
-    100% {
+    0% {
         box-shadow: 0 0 30px rgba(255, 220, 120, 0.6);
         transform: scale(1);
     }
     50% {
         box-shadow: 0 0 80px rgba(255, 220, 120, 0.9);
         transform: scale(1.04);
+    }
+    100% {
+        box-shadow: 0 0 30px rgba(255, 220, 120, 0.6);
+        transform: scale(1);
     }
 }
 
@@ -198,10 +196,9 @@ body {
     opacity: 0;
     filter: blur(20px);
     text-shadow: 0 0 40px rgba(255, 220, 120, 0.6), 0 0 80px rgba(255, 180, 80, 0.4);
-    animation: title-intro 3.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards, title-glow 6s ease-in-out infinite 3.5s;
+    animation: title-intro 3.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards, title-glow 6s ease-in-out infinite;
     mix-blend-mode: difference;
 }
-
 .title span {
     display: block;
     font-size: 0.45em;
@@ -215,12 +212,10 @@ body {
         transform: translate(-50%, -40%) translateZ(-400px) scale(1.3);
         filter: blur(30px);
     }
-
     60% {
         opacity: 1;
         filter: blur(4px);
     }
-
     100% {
         opacity: 1;
         transform: translate(-50%, -50%) translateZ(0) scale(1);
